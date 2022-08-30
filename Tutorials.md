@@ -61,3 +61,55 @@ To convert the textures, go into Rendering -> Render, above Render button choose
 After render the model, export it going into File -> Export
 
 Now (in most of the cases) the model should load with textures on Unity
+
+### Export a revit schedule
+
+Revit allow us to view each property of the elements inside a project in tabular format and we can export these data in .csv format
+
+To create a schedule we can go into View -> Schedules -> Schedule/Quantities
+
+![Create Schedule](https://user-images.githubusercontent.com/43768274/187514661-33358d91-587d-48c0-ad1e-1c4e98dd3ad1.png)
+
+Then it's necessary to select a category
+
+After select a category we can choose the fields that will be showed into the table. This project has compatibility with the following fields: elementID, family, type, length, baseLevel, baseOffset, topLevel and topOffset. The only mandatory field is the elementID
+
+![Category Fields](https://user-images.githubusercontent.com/43768274/187514854-79075c94-1567-4389-80f4-1312f749e33a.png)
+
+Now with the schedule created we can export it in .csv format, but we have a problem. In this state we cannot link each row of the schedule with the element inside the Unity scene
+
+![Schedule](https://user-images.githubusercontent.com/43768274/187515515-211c4968-2672-4e1f-a158-20a5823fb42f.png)
+
+When a revit .fbx model is imported into the Unity it can be seen that the name of each element has an [ID]
+
+![Unity FBX](https://user-images.githubusercontent.com/43768274/187515698-570ff8bd-d84d-4f28-bd86-3bbea39d20c8.png)
+
+A way of link the .csv data with the Unity element is by using this ID, so, before export the data we need to add the id into the schedule. For default, the element id isn't available into the fields list when we're creating a schedule but it's possible to add it
+
+Into the Project Parameters, located into the Manage window it's possible to add new fields to the project
+
+![Project Parameters](https://user-images.githubusercontent.com/43768274/187515922-718da4bf-7d61-4fc5-9f3e-cafd26f8de75.png)
+
+On Parameter Properties we set the elementID as the field name, number for the type and then we check all categories. After create the field they will be available on the fields list when creating a schedule
+
+![Parameter Properties](https://user-images.githubusercontent.com/43768274/187516065-a5569c3f-4f23-4bf3-98b9-571b26de8fea.png)
+
+Now we have the elementID field, but is empty inside the schedule. To fill the elementID we can use the Dynamo DB that is already available inside the Revit
+
+![Schedule W/ ID](https://user-images.githubusercontent.com/43768274/187516224-4b1b0a5f-be75-4f8a-9cbf-8b1751d12eae.png)
+
+At Manage->Dynamo open the Dynamo DB and then start a new project. Create the following structure into the Dynamo DB by searching each component into the library search. Into the category we need to select the category in which will be added the id
+
+![Dynamo Structure](https://user-images.githubusercontent.com/43768274/187516504-d3b12386-9c7e-4ba3-bcdb-8b689fe7c6e0.png)
+
+After create the structure save the file. Now the schedule should contain the elementID value for each row
+
+Now that is all ready, we can export the data by going into File -> Export -> Reports -> Schedule.
+
+![Export Reports](https://user-images.githubusercontent.com/43768274/187516858-1d9ca94c-7b6d-410e-99f9-6f34dc8c3097.png)
+
+Unmark the Export title and Export Group headers, footers and blank lines options and confirm
+
+![Schedule Settings](https://user-images.githubusercontent.com/43768274/187516860-37022ee2-701e-4f9e-be61-aeb00bddc8d5.png)
+
+With that, the schedule is ready and can be uploaded into the app
