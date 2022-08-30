@@ -1,3 +1,21 @@
+### Exporting 3D View as .fbx from revit file
+
+A revit file could contains the structural plant, the 3D view and the schedules (metadatas) of a building.
+
+Before export the 3D view we need to download and install the [Revit](https://www.autodesk.com.br/products/revit/free-trial).
+
+After install the Revit open the .rvt file with it. To be able to create schedules on the future, the file should be of a model eg .rvt and not family eg .rfa
+
+![Import RVT](https://user-images.githubusercontent.com/43768274/187494305-85934a6e-083f-4263-b47b-7f5f2b5b307f.png)
+
+To preview the 3D view tap into View -> 3D View
+
+![3D View](https://user-images.githubusercontent.com/43768274/187494300-df1cedad-bfbf-4d37-bafa-ff19bc56946a.png)
+
+Finally, to export the view go into File -> Export and then choose FBX. Save you file into your preferred directory and that's all
+
+![Export FBX](https://user-images.githubusercontent.com/43768274/187494313-f78821f8-01cf-4e4a-a3e8-a3d4d742646a.png)
+
 ### Generating Unity AssetBundles
 
 First we need to download the Unity. Use the [Unity Hub](https://unity3d.com/pt/get-unity/download) tool to install the most recent version of Unity
