@@ -112,4 +112,4 @@ Unmark the Export title and Export Group headers, footers and blank lines option
 
 ![Schedule Settings](https://user-images.githubusercontent.com/43768274/187516860-37022ee2-701e-4f9e-be61-aeb00bddc8d5.png)
 
-With that, the schedule is ready and can be uploaded into the app
+Now the file is almost ready. Before upload it in the app, open the file in a text editor and format the header to be in [Camel Case](https://pt.wikipedia.org/wiki/CamelCase) format, this means, remove the space and the first capital letter, so in this way, the app can identify the columns name
